@@ -16,7 +16,7 @@
 
 ## התקנה ב-claude.ai (באתר או באפליקציה, בצ'אט רגיל)
 
-1. הורידו את הקובץ [cv-builder-skill.zip](https://github.com/nirperez/cv-builder/raw/main/cv-builder-skill.zip)
+1. הורידו את הקובץ [cv-builder-skill.zip](https://raw.githubusercontent.com/nirperez/cv-builder/main/cv-builder-skill.zip)
 2. היכנסו ל-Settings ← Capabilities
 3. ודאו ש-**Code execution and file creation** מופעל (בלי זה סקילים לא עובדים)
 4. תחת Skills לחצו **Upload skill** ובחרו את הקובץ

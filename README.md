@@ -49,3 +49,12 @@ If the user asked you to install this skill, do exactly this:
 5. Tell the user in Hebrew that the skill is installed permanently, and that it will be available after they **start a new Claude Code session** (skills load at session start). Suggest a first test: "תבנה קורות חיים ללקוח חדש".
 
 Do not modify the skill files during installation.
+
+---
+
+## סקיל נוסף: בניית פרופיל לינקדאין (linkedin-profile-branding)
+
+באנר, כותרת ו-About ללינקדאין מתוך קורות החיים של מועמד, בשלושה שלבים עם אישור בין שלב לשלב.
+
+הורדה: [linkedin-profile-branding.zip](https://raw.githubusercontent.com/nirperez/cv-builder/main/linkedin-profile-branding.zip)
+התקנה: Plugins ← Add ← Upload plugin ← בוחרים את הקובץ.

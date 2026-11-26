@@ -21,7 +21,9 @@
 3. ודאו ש-**Code execution and file creation** מופעל (בלי זה סקילים לא עובדים)
 4. תחת Skills לחצו **Upload skill** ובחרו את הקובץ
 
-הסקיל נשמר בחשבון ויהיה זמין בכל שיחה.
+הסקיל נשמר בחשבון ויהיה זמין בכל שיחה. ספירת העמודים וה-PDF עובדים גם שם, דרך LibreOffice. אם העמוד מלא עד השורה האחרונה, כדאי לפתוח פעם אחת בוורד ולוודא שהוא עדיין עמוד אחד.
+
+**כבר התקנתם גרסה קודמת?** מוחקים את הסקיל הישן ב-Skills ומעלים את ה-zip החדש.
 
 ## שימוש
 
@@ -43,7 +45,7 @@ If the user asked you to install this skill, do exactly this:
 3. Check that the folder contains `SKILL.md`, `assets/CV_Template.docx`, `references/`, `scripts/`.
 4. Check the dependencies and tell the user (in Hebrew) about anything missing:
    - **Python 3** must be on PATH (`python --version`). The scripts use only the standard library — no pip installs needed.
-   - **Microsoft Word** (Windows) is needed for `scripts/pages.ps1`, which counts pages and exports PDF. Without it the CV still builds, but page count must be checked manually in Word.
+   - Page count + PDF export (`scripts/pages.py`) uses **Microsoft Word** if present (Windows), otherwise **LibreOffice**. If neither is installed, the CV still builds, but page count must be checked manually in Word.
 5. Tell the user in Hebrew that the skill is installed permanently, and that it will be available after they **start a new Claude Code session** (skills load at session start). Suggest a first test: "תבנה קורות חיים ללקוח חדש".
 
 Do not modify the skill files during installation.

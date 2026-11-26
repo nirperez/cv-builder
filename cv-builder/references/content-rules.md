@@ -143,5 +143,5 @@ bullets, or impact metrics. Those are the fixed skeleton.
 - All bullets within length limits; no orphan second lines (<8 words)
 - Headings keep dates on the same line
 - Skills grouped by category; English only; matches the target role
-- Page count verified with Word (scripts/pages.ps1), not estimated
+- Page count verified with scripts/pages.py (Word, or LibreOffice when no Word), not estimated
 - Rendered PDF visually checked: full page, clean breaks, template look intact

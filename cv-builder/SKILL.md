@@ -119,7 +119,8 @@ Run in the work folder. The clean version is a QA aid (and the base for a
 2-page variant if needed); only the highlighted one is delivered.
 
 ```bash
-# SK = the folder that contains this SKILL.md (normally ~/.claude/skills/cv-builder)
+# SK = the folder that contains THIS SKILL.md. Claude Code: ~/.claude/skills/cv-builder.
+# claude.ai chat: wherever the uploaded skill was mounted - use that real path.
 SK="$HOME/.claude/skills/cv-builder"
 python "$SK/scripts/build_cv.py" cv.json "$SK/assets/CV_Template.docx" "<First>_<Last>_CV.docx"
 python "$SK/scripts/build_cv.py" cv.json "$SK/assets/CV_Template.docx" "קורות חיים לעריכת האיזורים הדינאמים.docx" --highlight
@@ -139,9 +140,18 @@ ask Nir. Omit GitHub when the candidate has none.
 
 ## Step 5 — Fit to one page (verify, don't estimate)
 
-```powershell
-& "$env:USERPROFILE\.claude\skills\cv-builder\scripts\pages.ps1" -Docx "<abs path>.docx" -Pdf "<abs path>.pdf"
+```bash
+python "$SK/scripts/pages.py" "<abs path>.docx" "<abs path>.pdf"
 ```
+
+pages.py counts pages and exports the PDF on any machine: it uses Microsoft
+Word when available (Windows, via pages.ps1 — exact), otherwise LibreOffice
+headless (claude.ai chat, Linux, Mac — close to Word, not identical). It
+prints `PAGES=<n>  RENDERER=<word|libreoffice>`. When the renderer is
+LibreOffice and the page is full to the last line, tell the user to open the
+Word file once and confirm it is still one page. If it prints
+`RENDERER=none`, there is no renderer: tell the user to check the page count
+in Word themselves, and still finish the build.
 
 - **2+ pages** → trim per the cut priorities in content-rules.md (merge
   overlapping bullets, compress old roles, drop tool-list bullets and weak
@@ -157,7 +167,7 @@ ask Nir. Omit GitHub when the candidate has none.
   `line_spacing` applies to the body paragraphs only (summary, bullets,
   Focus/plain lines, skills rows); headings, section headers, title, keyword
   line and contact keep their spacing. `top_margin: 0` lifts the name to the
-  top of the page. Rebuild and re-run pages.ps1. If 1.15 spills to page 2,
+  top of the page. Rebuild and re-run pages.py. If 1.15 spills to page 2,
   step down (1.1, 1.08) until it is one page, filled to the bottom. Never use
   bigger fonts or empty paragraphs to fill.
 - **Genuine doubt** — if one page forces cutting defensible impact bullets or
@@ -168,7 +178,8 @@ ask Nir. Omit GitHub when the candidate has none.
 
 ## Step 6 — Visual QA (mandatory)
 
-Export the highlighted version to PDF too, and Read both PDFs. Check:
+Export the highlighted version to PDF too (pages.py with a second output
+path), and Read both PDFs. Check:
 - Page filled to the bottom, no spill, no huge white gap
 - Dates on the same line as each heading
 - No orphan second lines (<8 words) in bullets
